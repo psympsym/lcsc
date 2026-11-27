@@ -11,7 +11,7 @@ try {
 }
 
 $rows = [
-    ['站点名称',   (string)getSetting('site_title', 'LCSC 硬件资产管理')],
+    ['站点名称',   (string)getSetting('site_title', '料序')],
     ['版本形态',   \App\Core\Edition::displayName()],
     ['当前版本号', APP_VERSION],
     ['数据库版本', $dbVersion],

@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['ajax'] ?? '') === '1') {
 }
 
 sendSecurityHeaders();
-$siteTitle = getSetting('site_title','LCSC 硬件资产管理');
+$siteTitle = getSetting('site_title','料序');
 $themeDefault = getSetting('theme_default','light');
 ?>
 <!DOCTYPE html>
@@ -64,7 +64,7 @@ $themeDefault = getSetting('theme_default','light');
 <?php endif; ?>
 </div>
 <div class="cd-foot">
-    <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener">LCSC 硬件资产管理 v<?= APP_VERSION ?></a>
+    <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener">上游项目：LCSC 硬件资产管理 v<?= APP_VERSION ?></a>
     &middot; &copy; <?= date('Y') ?> <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener">xiaoxu798</a>
 </div>
 <?php if($success): ?>

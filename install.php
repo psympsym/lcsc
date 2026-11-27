@@ -37,7 +37,7 @@ if (PHP_VERSION_ID < 80000) {
        . '<div class="brand"><div class="brand-logo">⚠️</div><div class="brand-txt"><h1>PHP 版本过低</h1>'
        . '<div class="sub">当前 ' . PHP_VERSION . '</div></div></div>'
        . '<div class="err">本系统要求 PHP <strong>8.0+</strong>（使用了 match 表达式、str_starts_with()、str_ends_with() 等 8.0+ 特性）。请升级 PHP 版本后重试。</div>'
-       . '<div class="foot-note">LCSC 硬件资产管理系统 v' . APP_VERSION . '</div>'
+       . '<div class="foot-note">料序 v' . APP_VERSION . '</div>'
        . '</div></body></html>';
     exit;
 }
@@ -73,7 +73,7 @@ if ($alreadyInstalled && isset($_GET['reset'])) {
            . '<div class="sub">HTTP 403</div></div></div>'
            . '<div class="err">系统已安装，重初始化入口仅对已登录的管理员开放。请先以管理员身份登录。</div>'
            . '<a href="login.php" class="btn btn-p">前往登录</a>'
-           . '<div class="foot-note">LCSC 硬件资产管理系统 v' . APP_VERSION . '</div>'
+           . '<div class="foot-note">料序 v' . APP_VERSION . '</div>'
            . '</div></body></html>';
         exit;
     }
@@ -152,7 +152,7 @@ if (isset($_GET['reconfig'])) {
                . '<div class="brand"><div class="brand-logo">🔒</div><div class="brand-txt"><h1>无权限</h1><div class="sub">HTTP 403</div></div></div>'
                . '<div class="err">数据库当前可正常连接，站点无需重配置。若确要修改数据库指向，请先以管理员身份登录后再访问本入口。</div>'
                . '<a href="login.php" class="btn btn-p">前往登录</a>'
-               . '<div class="foot-note">LCSC 硬件资产管理系统 v' . APP_VERSION . '</div>'
+               . '<div class="foot-note">料序 v' . APP_VERSION . '</div>'
                . '</div></body></html>';
             exit;
         }
@@ -430,7 +430,8 @@ $installJsUrl  = installAssetUrl('modules/system/Assets/js/install.js');
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>安装向导 — LCSC 硬件资产管理</title>
+<title>安装向导 — 料序</title>
+<link rel="icon" href="ui/assets/component-case.svg" type="image/svg+xml">
 <link rel="stylesheet" href="<?=$installCssUrl?>">
 </head>
 <body>
@@ -439,7 +440,7 @@ $installJsUrl  = installAssetUrl('modules/system/Assets/js/install.js');
 <div class="brand">
     <div class="brand-logo">⚙️</div>
     <div class="brand-txt">
-        <h1>LCSC 硬件资产管理</h1>
+        <h1>料序</h1>
         <div class="sub">安装向导 · 共 3 步</div>
     </div>
 </div>
@@ -656,7 +657,7 @@ $rcPre = $_rcPrefill ?? ['host' => '127.0.0.1', 'name' => '', 'user' => ''];
 </form>
 <?php endif; ?>
 
-<div class="foot-note">LCSC 硬件资产管理系统 v<?= APP_VERSION ?></div>
+<div class="foot-note">料序 v<?= APP_VERSION ?></div>
 </div>
 <script src="<?=$installJsUrl?>"></script>
 </body>
@@ -789,7 +790,7 @@ function showMigrationResultPage(
 <a href="install.php?step=3&amp;upgrade=1" class="btn btn-p">返回上一步重试</a>
 <?php endif; ?>
 
-<div class="foot-note">LCSC 硬件资产管理系统 v<?= APP_VERSION ?></div>
+<div class="foot-note">料序 v<?= APP_VERSION ?></div>
 </div>
 </body></html>
 <?php

@@ -4,8 +4,8 @@ declare(strict_types=1);
 if (!defined('MOBILE_FRAME')) { http_response_code(403); exit; }
 
 $user      = currentUser();
-$siteTitle = getSetting('site_title', 'LCSC 硬件资产管理');
-$siteLogo  = getSetting('site_logo', '');
+$siteTitle = getSetting('site_title', '料序');
+$siteLogo  = getSetting('site_logo', '') ?: '../ui/assets/component-case.svg';
 
 sendSecurityHeaders();
 header('Cache-Control: no-cache, no-store, must-revalidate');
@@ -22,7 +22,7 @@ $__css = __DIR__ . '/../Assets/css/mobile.css';
 <meta name="csrf" content="<?= h(csrf()) ?>">
 <meta name="mobile-frame" content="1">
 <title><?= h($pageTitle) ?> — <?= h($siteTitle) ?></title>
-<link rel="icon" type="image/svg+xml" href="../ui/assets/chip.svg?v=<?=filemtime(__DIR__.'/../../ui/assets/chip.svg')?>">
+<link rel="icon" type="image/svg+xml" href="../ui/assets/component-case.svg?v=<?=filemtime(__DIR__.'/../../ui/assets/component-case.svg')?>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

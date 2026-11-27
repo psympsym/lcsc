@@ -112,7 +112,7 @@ function schemaSystem(\PDO $db): void
 
     // ── 默认配置插入 ──
     $defaults = [
-        'site_title'        => 'LCSC 硬件资产管理',
+        'site_title'        => '料序',
         'site_logo'         => '',
         'notice_content'    => '',
         'notice_show_mode'  => 'once',

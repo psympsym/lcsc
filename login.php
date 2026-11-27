@@ -105,8 +105,8 @@ sendSecurityHeaders();
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
 header('Expires: 0');
-$siteTitle = getSetting('site_title', 'LCSC 硬件资产管理');
-$siteLogo  = getSetting('site_logo', '');
+$siteTitle = getSetting('site_title', '料序');
+$siteLogo  = getSetting('site_logo', '') ?: 'ui/assets/component-case.svg';
 $themeDefault = getSetting('theme_default', 'light');
 ?>
 <!DOCTYPE html>
@@ -115,6 +115,7 @@ $themeDefault = getSetting('theme_default', 'light');
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>登录 — <?= h($siteTitle) ?></title>
+<link rel="icon" type="image/svg+xml" href="ui/assets/component-case.svg">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="modules/system/Assets/css/login.css?v=<?=APP_VERSION.'.'.filemtime(__DIR__.'/modules/system/Assets/css/login.css')?>">
 </head>
@@ -151,7 +152,7 @@ if (window.self !== window.top) {
     </form>
 </div>
 <div style="position:fixed;bottom:0;left:0;right:0;text-align:center;padding:8px 12px;font-size:11px;color:var(--text2);background:var(--bg);">
-    <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener" style="color:var(--text2);text-decoration:none;">LCSC 硬件资产管理 v<?= APP_VERSION ?></a>
+    <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener" style="color:var(--text2);text-decoration:none;">上游项目：LCSC 硬件资产管理 v<?= APP_VERSION ?></a>
     &middot; &copy; <?= date('Y') ?> <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener" style="color:var(--text2);text-decoration:none;">xiaoxu798</a>
 </div>
 

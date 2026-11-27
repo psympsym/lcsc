@@ -13,7 +13,8 @@ if (empty($useLayoutFoot)) {
 }
 ?>
 <footer class="site-footer">
-    <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener">LCSC 硬件资产管理 v1.2.0</a>
+    <span><?= h($siteTitle) ?></span> &middot;
+    <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener">上游项目：LCSC 硬件资产管理 v1.2.0</a>
     &middot; &copy; <?= date('Y') ?> <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener">xiaoxu798</a>
     &middot; <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener">GitHub</a>
 </footer>

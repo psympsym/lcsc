@@ -14,7 +14,7 @@ sendSecurityHeaders();
 header('Cache-Control: no-store, no-cache, must-revalidate');
 header('Pragma: no-cache');
 header('Expires: 0');
-$siteTitle    = getSetting('site_title', 'LCSC 硬件资产管理');
+$siteTitle    = getSetting('site_title', '料序');
 $themeDefault = getSetting('theme_default', 'light');
 
 $currentVersion = '-';

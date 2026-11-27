@@ -1,4 +1,8 @@
-# LCSC 硬件资产管理 v1.2.0
+# 料序
+
+<img src="ui/assets/component-case.svg" width="64" height="64" alt="料序图标">
+
+料序是用于管理元器件、PCB 和钢网的本地库存工作台。本项目基于 LCSC 硬件资产管理 v1.2.0 定制；本地运行方式见[开发说明](LOCAL-DEV.md)。以下为上游项目资料。
 
 [![官网](https://img.shields.io/badge/%E5%AE%98%E7%BD%91-lcsc798.pages.dev-5B8DEF?style=flat-square&logo=cloudflare&logoColor=white)](https://lcsc798.pages.dev/)
 [![版本](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.2.0-3DA639?style=flat-square)](https://lcsc798.pages.dev/changelog.html)

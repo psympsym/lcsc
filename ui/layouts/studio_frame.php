@@ -55,14 +55,14 @@ try { localStorage.removeItem('studio_tabs'); } catch(e) {}
   <aside class="studio-sidebar" id="studioSidebar">
     <div class="studio-sidebar-logo">
         <?php if($siteLogo): ?><img src="<?=h($siteLogo)?>" alt=""><?php endif; ?>
-        <?=h($siteTitle)?>
+        <span class="studio-label"><?=h($siteTitle)?></span>
     </div>
     <nav class="studio-nav" id="studioNav">
       <!-- 工作台：首页，独立于分组之外，置于导航最顶部 -->
       <a class="studio-nav-item" data-page="home" onclick="studioNav('index.php','工作台')"><?=studioIcon('home')?><span>工作台</span></a>
 
       <!-- 物料库：物料基础档案维护 -->
-      <div class="studio-nav-group first">物料库</div>
+      <div class="studio-nav-group first"><span class="studio-label">物料库</span></div>
       <div class="studio-nav-sub">
         <a class="studio-nav-item" data-page="parts" onclick="studioNav('index.php?v=parts','物料列表')"><?=studioIcon('box')?><span>物料列表</span></a>
         <a class="studio-nav-item" data-page="categories" onclick="studioNav('index.php?v=categories','分类管理')"><?=studioIcon('tags')?><span>分类管理</span></a>
@@ -72,7 +72,7 @@ try { localStorage.removeItem('studio_tabs'); } catch(e) {}
       </div>
 
       <!-- 库存管理：库存业务 -->
-      <div class="studio-nav-group">库存管理</div>
+      <div class="studio-nav-group"><span class="studio-label">库存管理</span></div>
       <div class="studio-nav-sub">
         <a class="studio-nav-item" data-page="scan" onclick="studioNav('index.php?v=scan','出入库管理')"><?=studioIcon('swap')?><span>出入库管理</span></a>
         <a class="studio-nav-item" data-page="stock" onclick="studioNav('index.php?v=stock','流水中心')"><?=studioIcon('list')?><span>流水中心</span></a>
@@ -84,14 +84,14 @@ try { localStorage.removeItem('studio_tabs'); } catch(e) {}
 
       <!-- 项目BOM：项目与 BOM 业务 -->
       <?php if(hasFeature('bom_basic')): ?>
-      <div class="studio-nav-group">项目BOM</div>
+      <div class="studio-nav-group"><span class="studio-label">项目BOM</span></div>
       <div class="studio-nav-sub">
         <a class="studio-nav-item" data-page="bom" onclick="studioNav('index.php?v=bom','BOM 项目')"><?=studioIcon('layers')?><span>BOM 项目</span></a>
       </div>
       <?php endif; ?>
 
       <!-- 数据中心：数据、日志类功能（操作记录已合并至流水中心日志视图） -->
-      <div class="studio-nav-group">数据中心</div>
+      <div class="studio-nav-group"><span class="studio-label">数据中心</span></div>
       <div class="studio-nav-sub">
         <a class="studio-nav-item" data-page="import" onclick="studioNav('index.php?v=import','导入中心')"><?=studioIcon('import')?><span>导入中心</span></a>
         <?php if(hasFeature('export_simple')): ?>
@@ -105,7 +105,7 @@ try { localStorage.removeItem('studio_tabs'); } catch(e) {}
 
       <!-- 系统设置：唯一支持展开/折叠的分组 -->
       <?php if(isPrimaryAdmin()): ?>
-      <div class="studio-nav-group studio-nav-group-toggle" onclick="studioToggleAdminGroup(event)"><span>系统设置</span><span class="studio-nav-chevron" id="adminChevron">▾</span></div>
+      <div class="studio-nav-group studio-nav-group-toggle" onclick="studioToggleAdminGroup(event)"><span class="studio-label">系统设置</span><span class="studio-nav-chevron" id="adminChevron">▾</span></div>
       <div class="studio-nav-sub is-hidden" id="adminSubNav">
         <a class="studio-nav-item studio-admin-sub-item" data-admin-tab="settings" onclick="studioNav('index.php?v=admin&tab=settings','网站设置')"><?=studioIcon('gear')?><span>网站设置</span></a>
         <a class="studio-nav-item studio-admin-sub-item" data-admin-tab="platforms" onclick="studioNav('index.php?v=admin&tab=platforms','平台管理')"><?=studioIcon('link')?><span>平台管理</span></a>
@@ -124,17 +124,15 @@ try { localStorage.removeItem('studio_tabs'); } catch(e) {}
     </nav>
     <!-- 退出按钮固定侧边栏底部，与业务菜单留白隔离；附侧边栏收起/展开开关 -->
     <div class="studio-sidebar-footer">
-      <button class="icon-btn" id="sidebarToggleBtn" onclick="studioToggleSidebar()" title="收起/展开侧边栏">⟨</button>
-      <button class="icon-btn" onclick="toggleTheme()" title="切换主题">🌓</button>
-      <?php // 修改密码入口：原改密弹窗只在「用户管理」Tab（团队版专属）里，
-            ?>
-      <button class="icon-btn studio-pw-btn" onclick="location.href='index.php?v=change_password'" title="修改密码">🔑</button>
+      <button class="icon-btn" onclick="toggleTheme()" title="切换主题"><span class="studio-tool-icon" aria-hidden="true">🌓</span><span class="studio-label">切换主题</span></button>
+      <button class="icon-btn studio-pw-btn" onclick="location.href='index.php?v=change_password'" title="修改密码"><span class="studio-tool-icon" aria-hidden="true">🔑</span><span class="studio-label">修改密码</span></button>
       <?php if (!localWorkstationLogin()): ?>
       <form method="post" action="logout.php" class="form-inline">
         <input type="hidden" name="_csrf" value="<?=h(csrf())?>">
-        <button type="submit" class="studio-logout-btn">退出</button>
+        <button type="submit" class="studio-logout-btn" title="退出"><span class="studio-tool-icon" aria-hidden="true">⏻</span><span class="studio-label">退出</span></button>
       </form>
       <?php endif; ?>
+      <button class="icon-btn" id="sidebarToggleBtn" onclick="studioToggleSidebar()" aria-controls="studioSidebar" aria-expanded="true" title="收起侧边栏"><span class="studio-tool-icon" aria-hidden="true">⟨</span><span class="studio-label">收起侧边栏</span></button>
     </div>
   </aside>
   <!-- 右侧：面包屑 + 内容 -->
@@ -506,13 +504,19 @@ function studioRestoreTabs() {
 }
 
 // ── 侧边栏收起/展开（持久化；收起时仅显示图标，悬停原生 title 提示页面名） ──
+function studioSyncToggle(btn, collapsed) {
+    btn.title = collapsed ? '展开侧边栏' : '收起侧边栏';
+    btn.querySelector('.studio-label').textContent = btn.title;
+    btn.setAttribute('aria-label', btn.title);
+    btn.setAttribute('aria-expanded', String(!collapsed));
+}
 function studioToggleSidebar() {
     var sb = document.getElementById('studioSidebar');
     if (!sb) return;
     var collapsed = sb.classList.toggle('collapsed');
     try { localStorage.setItem('studio_sidebar_collapsed', collapsed ? '1' : '0'); } catch(e) {}
     var btn = document.getElementById('sidebarToggleBtn');
-    if (btn) btn.textContent = collapsed ? '⟩' : '⟨';
+    studioSyncToggle(btn, collapsed);
     if (typeof studioRenderNavigation === 'function') studioRenderNavigation();
 }
 (function studioInitSidebar(){
@@ -522,7 +526,7 @@ function studioToggleSidebar() {
     if (collapsed && sb) sb.classList.add('collapsed');
     if (typeof studioRenderNavigation === 'function') studioRenderNavigation();
     var btn = document.getElementById('sidebarToggleBtn');
-    if (btn) btn.textContent = collapsed ? '⟩' : '⟨';
+    studioSyncToggle(btn, collapsed);
     // 为每个导航项补 title（收起态鼠标悬停停留时显示页面名）
     document.querySelectorAll('.studio-nav-item').forEach(function(el) {
         var label = el.querySelector('span:not(.studio-nav-ico)');

@@ -5,8 +5,8 @@ declare(strict_types=1);
 $pageTitle  = $pageTitle  ?? '硬件资产管理';
 $activePage = $activePage ?? '';
 $user       = currentUser();
-$siteTitle  = getSetting('site_title', 'LCSC 硬件资产管理');
-$siteLogo   = getSetting('site_logo', '');
+$siteTitle  = getSetting('site_title', '料序');
+$siteLogo   = getSetting('site_logo', '') ?: 'ui/assets/component-case.svg';
 $extraTopbarRight = $extraTopbarRight ?? '';
 $useLayoutFoot = $useLayoutFoot ?? false;
 sendSecurityHeaders();
@@ -30,7 +30,7 @@ $_isStudioIframe = ($_GET['tab_mode'] ?? '') === 'studio';
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf" content="<?=h(csrf())?>">
 <title><?= h($pageTitle) ?> — <?= h($siteTitle) ?></title>
-<link rel="icon" type="image/svg+xml" href="ui/assets/chip.svg?v=<?=filemtime(__DIR__.'/../assets/chip.svg')?>">
+<link rel="icon" type="image/svg+xml" href="ui/assets/component-case.svg?v=<?=filemtime(__DIR__.'/../assets/component-case.svg')?>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -74,7 +74,8 @@ if ($_isStudioFrame) {
 if (!$useLayoutFoot):
 ?>
 <footer class="site-footer">
-    <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener">LCSC 硬件资产管理 v1.2.0</a>
+    <span><?= h($siteTitle) ?></span> &middot;
+    <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener">上游项目：LCSC 硬件资产管理 v1.2.0</a>
     &middot; &copy; <?= date('Y') ?> <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener">xiaoxu798</a>
     &middot; <a href="https://github.com/xiaoxu798/lcsc" target="_blank" rel="noopener">GitHub</a>
 </footer>
