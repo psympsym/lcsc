@@ -107,7 +107,7 @@ $greet    = $hourNow < 6 ? '凌晨好' : ($hourNow < 12 ? '早上好' : ($hourNo
             <div class="wb-date">
                 <span><?=date('Y年n月j日')?> · <?=h($weekdays[(int)date('w')])?></span>
                 <span class="wb-dot-sep"></span>
-                <span class="wb-clock"><span id="wbClock"><?=date('H:i')?></span></span>
+                <span class="wb-clock"><span id="wbClock"><?=date('H:i:s')?></span></span>
                 <?php if ($todoCount > 0): ?>
                 <span class="wb-dot-sep"></span>
                 <span class="wb-todo-hint"><?=$todoCount?> 项待处理</span>
@@ -311,7 +311,7 @@ $greet    = $hourNow < 6 ? '凌晨好' : ($hourNow < 12 ? '早上好' : ($hourNo
         <!-- 低库存预警 -->
         <div class="wb-card">
             <div class="wb-card-header">
-                <h3 class="wb-card-title"><?=wbIcon('alert')?> 低库存预警<?php if ($lowStockCount > 0): ?><span class="wb-badge wb-badge-orange"><?=$lowStockCount?></span><?php endif; ?></h3>
+                <h3 class="wb-card-title"><span class="wb-status-dot wb-status-yellow"></span><?=wbIcon('alert')?> 低库存预警<?php if ($lowStockCount > 0): ?><span class="wb-badge wb-badge-orange"><?=$lowStockCount?></span><?php endif; ?></h3>
                 <a href="index.php?v=parts&filter=low" class="wb-card-more" data-nav="index.php?v=parts&filter=low">全部 ›</a>
             </div>
             <div class="wb-card-body">
@@ -355,7 +355,7 @@ $greet    = $hourNow < 6 ? '凌晨好' : ($hourNow < 12 ? '早上好' : ($hourNo
         <!-- 待处理业务 -->
         <div class="wb-card">
             <div class="wb-card-header">
-                <h3 class="wb-card-title"><?=wbIcon('clipboard')?> 待处理业务<?php if ($todoCount > 0): ?><span class="wb-badge wb-badge-red"><?=$todoCount?></span><?php endif; ?></h3>
+                <h3 class="wb-card-title"><span class="wb-status-dot wb-status-red"></span><?=wbIcon('clipboard')?> 待处理业务<?php if ($todoCount > 0): ?><span class="wb-badge wb-badge-red"><?=$todoCount?></span><?php endif; ?></h3>
                 <span class="wb-card-sub">按紧急度排序<?php if (!empty($dqAlertCount)): ?> ·含数据质量<?= (int)$dqAlertCount?> 项<?php endif; ?></span>
             </div>
             <div class="wb-card-body">

@@ -38,22 +38,24 @@
         });
     }
 
-    // ── 工作台时钟：每 30 秒对齐一次 ──
+    // ── 工作台时钟：页面可见时每秒更新 ──
     function startClock() {
         var el = document.getElementById('wbClock');
         if (!el) return;
         function tick() {
             var d = new Date();
-            el.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+            el.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (n) {
+                return String(n).padStart(2, '0');
+            }).join(':');
         }
         tick();
-        var timer = setInterval(tick, 30000);
+        var timer = setInterval(tick, 1000);
         document.addEventListener('visibilitychange', function () {
             if (document.hidden) {
                 if (timer) { clearInterval(timer); timer = null; }
             } else if (!timer) {
                 tick();
-                timer = setInterval(tick, 30000);
+                timer = setInterval(tick, 1000);
             }
         });
     }
